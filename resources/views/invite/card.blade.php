@@ -10,8 +10,8 @@
         <h1 class="fw-bold text-danger mb-3">💖 Wedding Invitation 💍</h1>
         <p class="lead">We are delighted to invite you to our wedding ceremony!</p>
         <hr>
-        <h5>👰 Bride: <b>Priya</b></h5>
-        <h5>🤵 Groom: <b>Rahul</b></h5>
+        <h5>👰 Bride: <b>reshmi</b></h5>
+        <h5>🤵 Groom: <b>rajkumar</b></h5>
         <p class="mt-3">📅 Date: 25th December 2025</p>
         <p>📍 Venue: Royal Palace, Ranchi</p>
         <hr>
