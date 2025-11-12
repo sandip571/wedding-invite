@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Guest;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use Illuminate\Support\Facades\Cookie;
 
 class InviteController extends Controller
 {
@@ -40,14 +41,18 @@ class InviteController extends Controller
         ]);
 
         // 30 दिन के लिए cookie लगाओ (दोबारा form न दिखे)
-        return redirect()->route('invite.card')
-            ->cookie('wedding_form_filled', true, 60 * 24 * 30);
+       // दो cookies सेट करें: एक form check के लिए और एक नाम के लिए
+    return redirect()->route('invite.card')
+        ->cookie('wedding_form_filled', true, 60 * 24 * 30)
+        ->cookie('guest_name', $request->name, 60 * 24 * 30);
     }
 
     // Wedding card दिखाना
-    public function showCard()
+  public function showCard(Request $request)
     {
-        return view('invite.card');
+        $name = $request->cookie('guest_name'); // या Cookie::get('guest_name');
+
+        return view('invite.card', compact('name'));
     }
 
     // QR Code दिखाना (सभी के लिए same)
